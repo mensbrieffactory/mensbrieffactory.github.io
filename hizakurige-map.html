@@ -16,7 +16,15 @@
 .ep:hover{background:#f2f2f2}
 .ep b{color:#e60000}
 .ep a{text-decoration:underline;font-weight:700}
-.leaflet-popup-content{font-family:'Noto Sans JP',sans-serif}
+.leaflet-popup-content{font-family:'Noto Sans JP',sans-serif;width:min(320px,78vw)!important;max-height:60vh;overflow-y:auto;line-height:1.6}
+.pop h4{margin:0 0 2px;font-size:1.05rem}.pop h4 b{color:#e60000}
+.pop .catch{font-weight:900;border-left:4px solid #e60000;padding-left:8px;margin:8px 0}
+.pop .trivia{font-size:.88rem;background:#f2f2f2;padding:8px;border-radius:8px}
+.pop .talk{margin:10px 0;font-size:.9rem}
+.pop .talk p{margin:6px 0;padding:7px 10px;border-radius:12px;max-width:92%}
+.pop .sam{background:#0a0a0a;color:#fff}.pop .ami{background:#fff;border:2px solid #0a0a0a;margin-left:auto}
+.pop .talk b{color:#e60000}.pop .sam b{color:#ff6666}
+.pop .vlinks a{display:inline-block;background:#e60000;color:#fff!important;padding:6px 12px;border-radius:20px;text-decoration:none;font-weight:900;margin:4px 4px 0 0;font-size:.85rem}
 </style></head><body>
 <header class="header"><div class="header-inner">
 <a class="logo" href="index.html"><img src="img/logo.png" alt="men's brief factory"></a>
@@ -24,7 +32,7 @@
 </div></header>
 <section class="section"><div class="container">
 <h2 class="section-title">膝栗毛<span>マップ</span></h2>
-<p class="lead">サミュエルとアミラの空想旅行記『メンブリ道中膝栗毛』。二人が巡った場所をピンで辿るアドベンチャーマップだ。ピンをタップすると各話へ飛べる。現在地は十和田湖。次の目的地は奥入瀬渓流だ。</p>
+<p class="lead">サミュエルとアミラの空想旅行記『メンブリ道中膝栗毛』。二人が巡った場所をピンで辿るアドベンチャーマップだ。ピンをタップすると、その場所の蘊蓄と二人の会話が見れる。現在地は十和田湖。次の目的地は奥入瀬渓流だ。</p>
 <div class="stats">
 <div class="stat"><b>18</b>訪問地ピン</div>
 <div class="stat"><b>2/47</b>都道府県制覇（4.3%）</div>
@@ -39,17 +47,19 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const EPS=[{"n": 13, "place": "旭山動物園", "pref": "北海道", "lat": 43.768, "lng": 142.48, "yt": "", "tt": "", "note": ""}, {"n": 37, "place": "函館", "pref": "北海道", "lat": 41.769, "lng": 140.729, "yt": "", "tt": "", "note": ""}, {"n": 38, "place": "根室・納沙布岬", "pref": "北海道", "lat": 43.385, "lng": 145.82, "yt": "", "tt": "", "note": ""}, {"n": 39, "place": "利尻島", "pref": "北海道", "lat": 45.178, "lng": 141.139, "yt": "", "tt": "", "note": ""}, {"n": 40, "place": "礼文島", "pref": "北海道", "lat": 45.452, "lng": 141.039, "yt": "", "tt": "", "note": ""}, {"n": 42, "place": "大間崎", "pref": "青森県", "lat": 41.527, "lng": 140.908, "yt": "", "tt": "", "note": "本州上陸"}, {"n": 43, "place": "恐山", "pref": "青森県", "lat": 41.328, "lng": 141.094, "yt": "", "tt": "", "note": "霊場、宇曽利湖"}, {"n": 44, "place": "仏ヶ浦", "pref": "青森県", "lat": 41.315, "lng": 140.804, "yt": "", "tt": "", "note": "下北半島西海岸の奇岩"}, {"n": 45, "place": "尻屋崎", "pref": "青森県", "lat": 41.43, "lng": 141.468, "yt": "", "tt": "", "note": "本州最北東端、寒立馬"}, {"n": 46, "place": "横浜町・洗心閣", "pref": "青森県", "lat": 41.082, "lng": 141.262, "yt": "https://youtube.com/shorts/-QNi-qgS7Do", "tt": "https://www.tiktok.com/@mensbrief.official/video/7718999697217686791", "note": "菜の花畑の町"}, {"n": 47, "place": "野辺地・常夜燈公園", "pref": "青森県", "lat": 40.864, "lng": 141.125, "yt": "https://youtube.com/shorts/ByIBItXpxXs", "tt": "https://www.tiktok.com/@mensbrief.official/video/7719383617578732807", "note": "陸奥湾"}, {"n": 48, "place": "浅虫温泉", "pref": "青森県", "lat": 40.897, "lng": 140.862, "yt": "https://youtube.com/shorts/r30sVzM0lOE", "tt": "https://www.tiktok.com/@mensbrief.official/video/7719749733882907924", "note": "陸奥湾の温泉、夕日"}, {"n": 49, "place": "ねぶたの家 ワ・ラッセ", "pref": "青森県", "lat": 40.829, "lng": 140.735, "yt": "https://youtube.com/shorts/LHBWncK5A8g", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720114279713639700", "note": "ねぶた祭り"}, {"n": 50, "place": "青森県立美術館", "pref": "青森県", "lat": 40.859, "lng": 140.699, "yt": "https://youtube.com/shorts/ysJrzGBc8lY", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720533381770923270", "note": "あおもり犬"}, {"n": 51, "place": "三内丸山遺跡", "pref": "青森県", "lat": 40.812, "lng": 140.696, "yt": "https://www.youtube.com/shorts/TeLBFVF3y9I", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720946823312968978", "note": "縄文"}, {"n": 52, "place": "弘前城", "pref": "青森県", "lat": 40.607, "lng": 140.464, "yt": "https://youtube.com/shorts/04VtqgkKsds", "tt": "https://www.tiktok.com/@mensbrief.official/video/7721243483666763028", "note": "桜と岩木山"}, {"n": 53, "place": "岩木山", "pref": "青森県", "lat": 40.657, "lng": 140.307, "yt": "https://www.youtube.com/shorts/CCWj-kSquX4", "tt": "https://www.tiktok.com/@mensbrief.official/video/7721608258238139666", "note": "津軽富士"}, {"n": 54, "place": "十和田湖", "pref": "青森県", "lat": 40.467, "lng": 140.873, "yt": "https://youtube.com/shorts/zIp2s-9tVcE", "tt": "https://www.tiktok.com/@mensbrief.official/video/7724719411940445460", "note": "乙女の像"}];
+const EXTRA={"13": ["ペンギンの行進は、最高のグルーヴ。", "旭山動物園は「行動展示」で知られ、動物本来の動きを見せる工夫が人気。冬のペンギンの散歩は名物だ。", [["サミュエル", "ペンギンの行進、足音がぴったり揃っとる。ドラマーとして負けられん。"], ["アミラ", "あの揺れ方、ベースラインにしたら絶対気持ちいいよ。"]]], "37": ["星の城と、坂の街と、夜景。", "函館は幕末に開港した港町。星形の五稜郭と函館山からの夜景が二大名物だ。", [["アミラ", "坂の上から見る海、インドの港町とは光が違うね。"], ["サミュエル", "夜景の点滅がハイハットみたいや。ずっと刻んどる。"]]], "38": ["本土のいちばん東、朝日の最前線。", "納沙布岬は本土最東端の岬。北方領土の島々を望む場所でもある。", [["サミュエル", "日本でいちばん早い朝日を浴びた気分や。"], ["アミラ", "最果てって、音が澄むんだね。風がチューニングしてる。"]]], "39": ["海に浮かぶ富士と、昆布の旨み。", "利尻島の利尻山は「利尻富士」と呼ばれる円錐形の山。利尻昆布は出汁の王様だ。", [["アミラ", "利尻昆布の出汁、ベースみたいに土台が深い。"], ["サミュエル", "山の形も完璧な円錐。自然のキックドラムやね。"]]], "40": ["花の浮島、最北の庭。", "礼文島は「花の浮島」と呼ばれ、固有種レブンアツモリソウなど高山植物が咲く。", [["サミュエル", "小さな花が風に揺れとる。繊細なスネアの連打みたいや。"], ["アミラ", "最北の島でこんなに花が咲くんだね。生命力、すごい。"]]], "42": ["本州最北端、マグロの一本釣り。", "大間崎は本州最北端の地。大間のマグロは一本釣りで知られる。", [["アミラ", "海の向こうが北海道。さっきまでいた場所が見える。"], ["サミュエル", "マグロ一本釣りは一打入魂。ドラムも同じや。"]]], "43": ["あの世とこの世の境目。", "恐山は日本三大霊場のひとつ。硫黄の匂いとエメラルド色の宇曽利湖が異界の景色を作る。", [["サミュエル", "ここは音を出しちゃいかん気がする。静寂が一番の演奏や。"], ["アミラ", "湖の色が綺麗すぎて、少し怖いね。"]]], "44": ["海に立つ、緑の仏たち。", "仏ヶ浦は緑色の凝灰岩が波に削られた奇岩群。仏の姿に見えることから名付けられた。", [["アミラ", "岩が仏様に見える。自然が彫刻家だね。"], ["サミュエル", "波の音が何千年も刻んだリズムの彫刻や。"]]], "45": ["最北東の岬を、馬が歩く。", "尻屋崎は本州最北東端。白亜の灯台と、寒さに強い寒立馬（かんだちめ）の放牧で知られる。", [["サミュエル", "寒立馬の蹄の音、重いキックみたいや。"], ["アミラ", "寒い風の中でも堂々としてる。見習いたいね。"]]], "46": ["菜の花の町、黄色い絨毯。", "横浜町は菜の花の町として知られ、春は一面が黄色に染まる。洗心閣は舞台のある町民交流の施設だ。", [["アミラ", "菜の花の黄色、ステージの照明みたい。"], ["サミュエル", "洗心閣の舞台、いつかここで演奏したいね。"]]], "47": ["200年、海を見続けた灯り。", "常夜燈は1827年、廻船問屋・野村治三郎が船の安全を願って建てた石の灯り。北前船で栄えた湊町のシンボルで、復元弁才船「みちのく丸」も並ぶ。", [["サミュエル", "200年灯り続けたリズム。俺らも長く刻みたいね。"], ["アミラ", "船乗りがこの灯りを目指したんだね。音楽も誰かの目印になれたらいい。"]]], "48": ["陸奥湾に沈む夕日と、湯けむり。", "浅虫温泉は陸奥湾に面した温泉地。海に沈む夕日と湯の島の景色が名物だ。", [["アミラ", "温泉の湯気と夕日、疲れが溶けていく。"], ["サミュエル", "旅の疲れは湯でリセット。明日も刻めるばい。"]]], "49": ["ねぶたの迫力を、一年中。", "ねぶたの家ワ・ラッセは、祭りで使われた大型ねぶたを間近で見られる施設。跳人（ハネト）体験もできる。", [["サミュエル", "ねぶた囃子の太鼓、血が騒ぐ。あの跳ね方や！"], ["アミラ", "ラッセーラーの掛け声、ベースで支えたら絶対楽しい。"]]], "50": ["白い犬と、縄文の隣の美術館。", "青森県立美術館は三内丸山遺跡に隣接。奈良美智の巨大な「あおもり犬」がシンボルだ。", [["アミラ", "あおもり犬、静かに座ってるのに存在感がすごい。"], ["サミュエル", "無音のグルーヴやね。置いてあるだけで場が締まる。"]]], "51": ["縄文の都市、5500年前の暮らし。", "三内丸山遺跡は縄文時代の大規模集落跡。六本柱の大型掘立柱建物が復元され、2021年に世界文化遺産に登録された。", [["サミュエル", "5500年前の人も集まって音を出しとったんやろな。"], ["アミラ", "柱の並びが楽譜みたい。縄文のリズム、聞いてみたい。"]]], "52": ["桜と城と、岩木山。", "弘前城は現存天守を持つ城。春は弘前公園の桜と岩木山の眺めが名物だ。", [["アミラ", "桜のトンネル、音が柔らかく反響するね。"], ["サミュエル", "城の石垣のリズムも美しい。積み重ねの美学や。"]]], "53": ["津軽富士、お山参詣の山。", "岩木山は標高1625m、「津軽富士」と呼ばれる独立峰。旧暦8月1日のお山参詣が伝わる。", [["サミュエル", "独立峰の存在感はソロドラムみたいや。"], ["アミラ", "津軽の人はこの山を見て育つんだね。心のチューナーだ。"]]], "54": ["カルデラ湖と、乙女の像。", "十和田湖は火山のカルデラ湖。湖畔の「乙女の像」は高村光太郎の最後の作品だ。", [["アミラ", "湖面が鏡みたい。音が吸い込まれていく。"], ["サミュエル", "現在地はここ。次の奥入瀬の渓流の音が楽しみやね。"]]]};
 const NEXT={"n": 55, "place": "奥入瀬渓流", "pref": "青森県", "lat": 40.526, "lng": 140.979, "note": "渓流と滝。2027年1月6日 19:00公開予定"};
 const map=L.map('map').setView([41.8,141.2],6);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);
 const route=EPS.map(e=>[e.lat,e.lng]); route.push([NEXT.lat,NEXT.lng]);
 L.polyline(route,{color:'#e60000',weight:4,dashArray:'8 8',opacity:.85}).addTo(map);
-function links(e){let s='';if(e.yt)s+='<br><a href="'+e.yt+'" target="_blank" rel="noopener">YouTubeで見る</a>';if(e.tt)s+='<br><a href="'+e.tt+'" target="_blank" rel="noopener">TikTokで見る</a>';return s;}
+function links(e){let s='';if(e.yt)s+='<a href="'+e.yt+'" target="_blank" rel="noopener">YouTubeで見る</a>';if(e.tt)s+='<a href="'+e.tt+'" target="_blank" rel="noopener">TikTokで見る</a>';return s?'<div class="vlinks">'+s+'</div>':'';}
+function popup(e){const x=EXTRA[e.n];let h='<div class="pop"><h4><b>#'+e.n+'</b> '+e.place+'</h4><small>'+e.pref+'</small>';if(x){h+='<div class="catch">'+x[0]+'</div><div class="trivia">'+x[1]+'</div><div class="talk">'+x[2].map(t=>'<p class="'+(t[0]==='サミュエル'?'sam':'ami')+'"><b>'+t[0]+'</b><br>'+t[1]+'</p>').join('')+'</div>';}else if(e.note)h+='<br>'+e.note;return h+links(e)+'</div>';}
 const markers={};
 EPS.forEach(e=>{
  const icon=L.divIcon({className:'',html:'<div class="pin">'+e.n+'</div>',iconSize:[34,34],iconAnchor:[17,17]});
  const m=L.marker([e.lat,e.lng],{icon}).addTo(map)
-  .bindPopup('<b>#'+e.n+' '+e.place+'</b><br>'+e.pref+(e.note?'<br>'+e.note:'')+links(e));
+  .bindPopup(popup(e),{maxWidth:340});
  markers[e.n]=m;
  const d=document.createElement('div');d.className='ep';
  d.innerHTML='<b>#'+e.n+'</b> '+e.place+'<br><small>'+e.pref+(e.note?' / '+e.note:'')+'</small>'+links(e);
