@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline | men's brief factory 公式サイト</title>
+<meta name="description" content="men's brief factory の毎日の投稿タイムライン。Threads・note・YouTube・TikTok の最新投稿を日付ごとに。">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20270101b">
+<style>
+.tl-filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tl-filters button{font:inherit;font-weight:900;padding:8px 18px;border:3px solid #0a0a0a;background:#fff;cursor:pointer}
+.tl-filters button.on{background:#e60000;border-color:#e60000;color:#fff}
+.tl-day{font-size:1.6rem;font-weight:900;margin:40px 0 14px;border-bottom:3px solid #0a0a0a;padding-bottom:6px}
+.tl-day span{color:#e60000}
+.tl-card{display:flex;gap:16px;border:2px solid #0a0a0a;padding:16px;margin-bottom:12px;background:#fff}
+.tl-card:hover{background:#f2f2f2}
+.tl-badge{flex:0 0 auto;width:46px;height:46px;background:#0a0a0a;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.tl-badge.NT{background:#e60000}.tl-badge.YT{background:#e60000}.tl-badge.TK{background:#333}
+.tl-meta{font-size:.8rem;font-weight:900;letter-spacing:.08em;color:#666;text-transform:uppercase}
+.tl-title{font-weight:900;font-size:1.05rem;line-height:1.5;word-break:break-word}
+.tl-text{color:#444;font-size:.92rem;word-break:break-word}
+</style></head><body>
+<header class="header"><div class="header-inner">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="men's brief factory"></a>
+<nav class="nav"><ul>
+<li><a href="index.html#news">NEWS</a></li><li><a href="timeline.html">TIMELINE</a></li>
+<li><a href="index.html#members">MEMBERS</a></li><li><a href="index.html#contents">CONTENTS</a></li>
+<li><a href="index.html#links">LINKS</a></li>
+</ul></nav></div></header>
+<section class="section"><div class="container">
+<h2 class="section-title">Timeline<span>.</span></h2>
+<p class="lead">毎日の投稿ログ。Threads・note・YouTube・TikTok を、ここでまとめて追える。</p>
+<div class="tl-filters" id="filters"></div>
+<div id="tl">読み込み中…</div>
+</div></section>
+<script>
+let posts=[],filter='ALL';
+const plats=['ALL','Threads','note','YouTube','TikTok'];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+ document.getElementById('filters').innerHTML=plats.map(p=>`<button class="${p===filter?'on':''}" onclick="filter='${p}';render()">${p}</button>`).join('');
+ let html='',day='';
+ for(const p of posts.filter(p=>filter==='ALL'||p.platform===filter)){
+  if(p.date!==day){day=p.date;const d=new Date(day+'T00:00:00');html+=`<div class="tl-day">${day.replaceAll('-','.')} <span>${'日月火水木金土'[d.getDay()]}</span></div>`}
+  html+=`<a class="tl-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="tl-badge ${p.badge}">${p.badge}</div><div><div class="tl-meta">${esc(p.platform)}${p.time?' / '+p.time:''}</div><div class="tl-title">${esc(p.title)}</div><div class="tl-text">${esc(p.text)}</div></div></a>`;
+ }
+ document.getElementById('tl').innerHTML=html||'投稿がありません';
+}
+fetch('timeline.json').then(r=>r.json()).then(d=>{posts=d.posts;render()}).catch(()=>{document.getElementById('tl').textContent='読み込みに失敗しました'});
+</script>
+</body></html>
