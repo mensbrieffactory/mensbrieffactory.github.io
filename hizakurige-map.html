@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>メンブリ道中膝栗毛マップ | men's brief factory 公式サイト</title>
+<meta name="description" content="サミュエルとアミラの空想旅行記『メンブリ道中膝栗毛』の訪問地マップ。ピンをタップして各話へ。">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css?v=20270101b">
+<style>
+#map{height:70vh;min-height:420px;border:3px solid #0a0a0a;z-index:1}
+.pin{background:#e60000;color:#fff;border:2px solid #fff;border-radius:50%;width:34px;height:34px;line-height:30px;text-align:center;font-weight:900;font-size:.8rem;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pin.next{background:#0a0a0a;border-color:#e60000;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,0,0,.5)}100%{box-shadow:0 0 0 18px rgba(230,0,0,0)}}
+.here{background:#fff;border:3px solid #0a0a0a;border-radius:12px;padding:2px 8px;font-weight:900;font-size:.75rem;white-space:nowrap}
+.ep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:24px}
+.ep{border:3px solid #0a0a0a;padding:14px;cursor:pointer;background:#fff}
+.ep:hover{background:#f2f2f2}
+.ep b{color:#e60000}
+.ep a{text-decoration:underline;font-weight:700}
+.leaflet-popup-content{font-family:'Noto Sans JP',sans-serif}
+</style></head><body>
+<header class="header"><div class="header-inner">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="men's brief factory"></a>
+<nav class="nav"><ul><li><a href="index.html">TOP</a></li><li><a href="index.html#members">MEMBERS</a></li><li><a href="index.html#contents">CONTENTS</a></li></ul></nav>
+</div></header>
+<section class="section"><div class="container">
+<h2 class="section-title">膝栗毛<span>マップ</span></h2>
+<p class="lead">サミュエルとアミラの空想旅行記『メンブリ道中膝栗毛』。二人が巡った場所をピンで辿るアドベンチャーマップだ。ピンをタップすると各話へ飛べる。現在地は十和田湖。次の目的地は奥入瀬渓流だ。</p>
+<div class="stats">
+<div class="stat"><b>18</b>訪問地ピン</div>
+<div class="stat"><b>2/47</b>都道府県制覇（4.3%）</div>
+<div class="stat"><b>#55</b>次の目的地：奥入瀬渓流</div>
+</div>
+<div id="map"></div>
+<p style="margin-top:10px;font-size:.85rem">※ピンの位置は名所・市町村レベルの目安。記録が確認できた回から順次追加する。</p>
+<h3 style="margin-top:40px;font-size:1.6rem;font-weight:900">旅の記録</h3>
+<div class="ep-list" id="epList"></div>
+</div></section>
+<footer class="footer"><div class="container"><p>Pants is FREEDOM / men's brief factory — Fukuoka, Japan</p></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const EPS=[{"n": 13, "place": "旭山動物園", "pref": "北海道", "lat": 43.768, "lng": 142.48, "yt": "", "tt": "", "note": ""}, {"n": 37, "place": "函館", "pref": "北海道", "lat": 41.769, "lng": 140.729, "yt": "", "tt": "", "note": ""}, {"n": 38, "place": "根室・納沙布岬", "pref": "北海道", "lat": 43.385, "lng": 145.82, "yt": "", "tt": "", "note": ""}, {"n": 39, "place": "利尻島", "pref": "北海道", "lat": 45.178, "lng": 141.139, "yt": "", "tt": "", "note": ""}, {"n": 40, "place": "礼文島", "pref": "北海道", "lat": 45.452, "lng": 141.039, "yt": "", "tt": "", "note": ""}, {"n": 42, "place": "大間崎", "pref": "青森県", "lat": 41.527, "lng": 140.908, "yt": "", "tt": "", "note": "本州上陸"}, {"n": 43, "place": "恐山", "pref": "青森県", "lat": 41.328, "lng": 141.094, "yt": "", "tt": "", "note": "霊場、宇曽利湖"}, {"n": 44, "place": "仏ヶ浦", "pref": "青森県", "lat": 41.315, "lng": 140.804, "yt": "", "tt": "", "note": "下北半島西海岸の奇岩"}, {"n": 45, "place": "尻屋崎", "pref": "青森県", "lat": 41.43, "lng": 141.468, "yt": "", "tt": "", "note": "本州最北東端、寒立馬"}, {"n": 46, "place": "横浜町・洗心閣", "pref": "青森県", "lat": 41.082, "lng": 141.262, "yt": "https://youtube.com/shorts/-QNi-qgS7Do", "tt": "https://www.tiktok.com/@mensbrief.official/video/7718999697217686791", "note": "菜の花畑の町"}, {"n": 47, "place": "野辺地・常夜燈公園", "pref": "青森県", "lat": 40.864, "lng": 141.125, "yt": "https://youtube.com/shorts/ByIBItXpxXs", "tt": "https://www.tiktok.com/@mensbrief.official/video/7719383617578732807", "note": "陸奥湾"}, {"n": 48, "place": "浅虫温泉", "pref": "青森県", "lat": 40.897, "lng": 140.862, "yt": "https://youtube.com/shorts/r30sVzM0lOE", "tt": "https://www.tiktok.com/@mensbrief.official/video/7719749733882907924", "note": "陸奥湾の温泉、夕日"}, {"n": 49, "place": "ねぶたの家 ワ・ラッセ", "pref": "青森県", "lat": 40.829, "lng": 140.735, "yt": "https://youtube.com/shorts/LHBWncK5A8g", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720114279713639700", "note": "ねぶた祭り"}, {"n": 50, "place": "青森県立美術館", "pref": "青森県", "lat": 40.859, "lng": 140.699, "yt": "https://youtube.com/shorts/ysJrzGBc8lY", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720533381770923270", "note": "あおもり犬"}, {"n": 51, "place": "三内丸山遺跡", "pref": "青森県", "lat": 40.812, "lng": 140.696, "yt": "https://www.youtube.com/shorts/TeLBFVF3y9I", "tt": "https://www.tiktok.com/@mensbrief.official/video/7720946823312968978", "note": "縄文"}, {"n": 52, "place": "弘前城", "pref": "青森県", "lat": 40.607, "lng": 140.464, "yt": "https://youtube.com/shorts/04VtqgkKsds", "tt": "https://www.tiktok.com/@mensbrief.official/video/7721243483666763028", "note": "桜と岩木山"}, {"n": 53, "place": "岩木山", "pref": "青森県", "lat": 40.657, "lng": 140.307, "yt": "https://www.youtube.com/shorts/CCWj-kSquX4", "tt": "https://www.tiktok.com/@mensbrief.official/video/7721608258238139666", "note": "津軽富士"}, {"n": 54, "place": "十和田湖", "pref": "青森県", "lat": 40.467, "lng": 140.873, "yt": "https://youtube.com/shorts/zIp2s-9tVcE", "tt": "https://www.tiktok.com/@mensbrief.official/video/7724719411940445460", "note": "乙女の像"}];
+const NEXT={"n": 55, "place": "奥入瀬渓流", "pref": "青森県", "lat": 40.526, "lng": 140.979, "note": "渓流と滝。2027年1月6日 19:00公開予定"};
+const map=L.map('map').setView([41.8,141.2],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);
+const route=EPS.map(e=>[e.lat,e.lng]); route.push([NEXT.lat,NEXT.lng]);
+L.polyline(route,{color:'#e60000',weight:4,dashArray:'8 8',opacity:.85}).addTo(map);
+function links(e){let s='';if(e.yt)s+='<br><a href="'+e.yt+'" target="_blank" rel="noopener">YouTubeで見る</a>';if(e.tt)s+='<br><a href="'+e.tt+'" target="_blank" rel="noopener">TikTokで見る</a>';return s;}
+const markers={};
+EPS.forEach(e=>{
+ const icon=L.divIcon({className:'',html:'<div class="pin">'+e.n+'</div>',iconSize:[34,34],iconAnchor:[17,17]});
+ const m=L.marker([e.lat,e.lng],{icon}).addTo(map)
+  .bindPopup('<b>#'+e.n+' '+e.place+'</b><br>'+e.pref+(e.note?'<br>'+e.note:'')+links(e));
+ markers[e.n]=m;
+ const d=document.createElement('div');d.className='ep';
+ d.innerHTML='<b>#'+e.n+'</b> '+e.place+'<br><small>'+e.pref+(e.note?' / '+e.note:'')+'</small>'+links(e);
+ d.onclick=ev=>{if(ev.target.tagName!=='A'){map.flyTo([e.lat,e.lng],10);m.openPopup();window.scrollTo({top:document.getElementById('map').offsetTop-80,behavior:'smooth'});}};
+ document.getElementById('epList').appendChild(d);
+});
+const nicon=L.divIcon({className:'',html:'<div class="pin next">'+NEXT.n+'</div>',iconSize:[34,34],iconAnchor:[17,17]});
+L.marker([NEXT.lat,NEXT.lng],{icon:nicon}).addTo(map)
+ .bindPopup('<b>次の目的地 #'+NEXT.n+' '+NEXT.place+'</b><br>'+NEXT.note);
+const cur=EPS[EPS.length-1];
+L.marker([cur.lat,cur.lng],{icon:L.divIcon({className:'',html:'<div class="here">Samuel × Amira 現在地</div>',iconSize:[150,24],iconAnchor:[-14,30]})}).addTo(map);
+map.fitBounds(route,{padding:[40,40]});
+</script></body></html>
