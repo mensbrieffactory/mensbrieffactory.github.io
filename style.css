@@ -81,3 +81,28 @@ a{color:inherit;text-decoration:none}
 .brief-group span{color:var(--red);letter-spacing:.22em;font-size:.75rem}
 .brief-group::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#333,transparent)}
 @media(max-width:720px){.brief-group{margin:10px 0 -2px;font-size:.75rem}}
+
+/* round2 */
+.world-statement{font-weight:900;line-height:1.7;margin:10px 0}
+.world-statement strong{color:#ff2b2b}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.cta-btn{font-weight:900;color:#fff;padding:13px 20px;border:3px solid #fff;text-decoration:none}
+.cta-btn.yt{background:#ff0000;border-color:#ff0000}.cta-btn.sp{background:#1db954;border-color:#1db954;color:#000}
+.cta-btn.th{background:#000}.cta-btn.ln{background:#06c755;border-color:#06c755}
+.cta-btn:hover{transform:translateY(-2px)}
+.footer-cta{justify-content:center}
+.whats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0 28px}
+.whats-card{border:3px solid #222;padding:18px;text-decoration:none;color:inherit;background:#fff}
+.whats-card:hover{border-color:#ff2b2b}.whats-card time{color:#ff2b2b;font-weight:900;font-size:.8rem;letter-spacing:.1em}
+.whats-card h3{margin:6px 0}.whats-card p{color:#444;margin:0}
+.faces{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.face{text-align:center;text-decoration:none;color:inherit;font-weight:900;font-size:.8rem}
+.face img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #111;display:block}
+.face:hover img{border-color:#ff2b2b}
+.brief-major{padding:30px 8px 22px;border-color:#444;background:#161616;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.brief-major svg{width:min(150px,85%);filter:drop-shadow(0 8px 18px var(--c))}
+.brief-major .brief-jp{font-size:1.2rem}
+.brief-minor{opacity:.82;padding:16px 6px 12px}
+.brief-minor svg{width:min(82px,60%)}
+.brief-minor:hover{opacity:1}
+@media(max-width:720px){.faces{grid-template-columns:repeat(5,1fr)}.brief-major{padding:18px 2px 14px}.brief-major .brief-jp{font-size:.85rem}.brief-minor{padding:10px 2px 8px}.cta-btn{padding:11px 14px;font-size:.9rem}}
