@@ -15,6 +15,44 @@
 <li><a href="index.html#members">MEMBERS</a></li><li><a href="index.html#discography">DISCOGRAPHY</a></li>
 <li><a href="index.html#contents">CONTENTS</a></li><li><a href="index.html#links">LINKS</a></li>
 </ul></nav></div></header>
+<div class="brief-picker"><label for="briefSelect">🩲 今日のブリーフを選ぼう</label>
+<select id="briefSelect" aria-label="コンテンツを選ぶ">
+<option value="">選んで直行 ▼</option>
+<optgroup label="NOW 聴く・見る">
+<option value="#radio">🔴 24時間ラジオ</option>
+<option value="listen.html">🟠 JUKEBOX</option>
+<option value="mv.html">🌈 MV</option>
+<option value="live.html">🟢 ライブ</option>
+</optgroup>
+<optgroup label="DAILY 毎日・連載">
+<option value="timeline.html">🔵 タイムライン</option>
+<option value="manga.html">🟡 漫画『メンブリ聴こうよ』</option>
+<option value="https://note.com/quiet_viper6190/m/m7062f56f3643">🟤 ライナーノーツ</option>
+<option value="https://note.com/quiet_viper6190/m/m7961888febf5">🩷 ブリーフ放題</option>
+<option value="ohayo-lucie.html">🟣 おはようリュシー</option>
+<option value="hizakurige-map.html">🟩 膝栗毛マップ</option>
+</optgroup>
+<optgroup label="KNOW 知る・深掘り">
+<option value="#members">⚪ メンバー</option>
+<option value="biography.html">⚪ バイオグラフィー</option>
+<option value="discography.html">🩷 ディスコグラフィー</option>
+<option value="zankyo.html">🩵 残響特集</option>
+<option value="mens-brief.html">🟤 ROOTS 前身 men's brief</option>
+</optgroup>
+<optgroup label="GO &amp; SEE 出かける・眺める">
+<option value="events.html">🟡 イベント</option>
+<option value="gallery.html">🩵 ギャラリー</option>
+<option value="contact.html">🔵 コンタクト</option>
+</optgroup>
+</select></div>
+<style>
+.brief-picker{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#0a0a0a;border-bottom:3px solid #ff2b2b;padding:14px 16px}
+.brief-picker label{color:#fff;font-weight:900;font-size:1.15rem;letter-spacing:.02em}
+.brief-picker select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23ff2b2b' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 16px center;color:#0a0a0a;font-weight:900;font-size:1.05rem;padding:14px 48px 14px 18px;border:3px solid #ff2b2b;border-radius:999px;cursor:pointer;min-height:56px;max-width:100%}
+.brief-picker select:focus{outline:3px solid #ffd400;outline-offset:2px}
+@media(max-width:560px){.brief-picker{gap:8px;padding:12px}.brief-picker label{font-size:1rem}.brief-picker select{width:100%;font-size:1rem}}
+</style>
+<script>document.getElementById('briefSelect').addEventListener('change',function(){if(this.value)location.href=this.value;});</script>
 <section class="hero"><img src="img/hero.webp?v=20270101b" alt="men's brief factory">
 <div class="hero-copy"><p class="kicker">PANTS IS FREEDOM</p>
 <h1>men's brief factory</h1>
