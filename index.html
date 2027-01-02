@@ -15,44 +15,57 @@
 <li><a href="index.html#members">MEMBERS</a></li><li><a href="index.html#discography">DISCOGRAPHY</a></li>
 <li><a href="index.html#contents">CONTENTS</a></li><li><a href="index.html#links">LINKS</a></li>
 </ul></nav></div></header>
-<div class="brief-picker"><label for="briefSelect">🩲 今日のブリーフを選ぼう</label>
-<select id="briefSelect" aria-label="コンテンツを選ぶ">
-<option value="">選んで直行 ▼</option>
-<optgroup label="NOW 聴く・見る">
-<option value="#radio">🔴 24時間ラジオ</option>
-<option value="listen.html">🟠 JUKEBOX</option>
-<option value="mv.html">🌈 MV</option>
-<option value="live.html">🟢 ライブ</option>
-</optgroup>
-<optgroup label="DAILY 毎日・連載">
-<option value="timeline.html">🔵 タイムライン</option>
-<option value="manga.html">🟡 漫画『メンブリ聴こうよ』</option>
-<option value="https://note.com/quiet_viper6190/m/m7062f56f3643">🟤 ライナーノーツ</option>
-<option value="https://note.com/quiet_viper6190/m/m7961888febf5">🩷 ブリーフ放題</option>
-<option value="ohayo-lucie.html">🟣 おはようリュシー</option>
-<option value="hizakurige-map.html">🟩 膝栗毛マップ</option>
-</optgroup>
-<optgroup label="KNOW 知る・深掘り">
-<option value="#members">⚪ メンバー</option>
-<option value="biography.html">⚪ バイオグラフィー</option>
-<option value="discography.html">🩷 ディスコグラフィー</option>
-<option value="zankyo.html">🩵 残響特集</option>
-<option value="mens-brief.html">🟤 ROOTS 前身 men's brief</option>
-</optgroup>
-<optgroup label="GO &amp; SEE 出かける・眺める">
-<option value="events.html">🟡 イベント</option>
-<option value="gallery.html">🩵 ギャラリー</option>
-<option value="contact.html">🔵 コンタクト</option>
-</optgroup>
-</select></div>
+<div class="brief-picker" id="briefPicker">
+<button type="button" class="bp-toggle" id="bpToggle" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ff2b2b"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff2b2b"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>今日のブリーフを選ぼう</span><span class="bp-arrow">▼</span></button>
+<div class="bp-menu" id="bpMenu" role="menu">
+<p class="bp-group"><span>NOW</span>聴く・見る</p>
+<a class="bp-item" href="#radio"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ff2b2b"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff2b2b"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>24時間ラジオ</span></a>
+<a class="bp-item" href="listen.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ff8a00"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff8a00"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>JUKEBOX</span></a>
+<a class="bp-item" href="mv.html"><svg viewBox="0 0 100 82" aria-hidden="true"><defs><linearGradient id="pickerPrism" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2b2b"/><stop offset=".25" stop-color="#ff8a00"/><stop offset=".5" stop-color="#ffd400"/><stop offset=".75" stop-color="#2ecc71"/><stop offset="1" stop-color="#b18cff"/></linearGradient></defs><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="url(#pickerPrism)"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff00e5"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>MV</span></a>
+<a class="bp-item" href="live.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#a6ff00"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#a6ff00"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ライブ</span></a>
+<p class="bp-group"><span>DAILY</span>毎日・連載</p>
+<a class="bp-item" href="timeline.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#38b6ff"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#38b6ff"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>タイムライン</span></a>
+<a class="bp-item" href="manga.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ffd400"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ffd400"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>漫画『メンブリ聴こうよ』</span></a>
+<a class="bp-item" href="https://note.com/quiet_viper6190/m/m7062f56f3643" target="_blank" rel="noopener"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#c98a4b"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#c98a4b"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ライナーノーツ</span></a>
+<a class="bp-item" href="https://note.com/quiet_viper6190/m/m7961888febf5" target="_blank" rel="noopener"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ff3860"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff3860"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ブリーフ放題</span></a>
+<a class="bp-item" href="ohayo-lucie.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#b18cff"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#b18cff"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>おはようリュシー</span></a>
+<a class="bp-item" href="hizakurige-map.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#2ecc71"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#2ecc71"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>膝栗毛マップ</span></a>
+<p class="bp-group"><span>KNOW</span>知る・深掘り</p>
+<a class="bp-item" href="#members"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ffffff"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ffffff"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>メンバー</span></a>
+<a class="bp-item" href="biography.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#c0c8d0"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#c0c8d0"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>バイオグラフィー</span></a>
+<a class="bp-item" href="discography.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#ff5da2"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#ff5da2"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ディスコグラフィー</span></a>
+<a class="bp-item" href="zankyo.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#00e5d4"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#00e5d4"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>残響特集</span></a>
+<a class="bp-item" href="mens-brief.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#b08968"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#b08968"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ROOTS 前身 men's brief</span></a>
+<p class="bp-group"><span>GO &amp; SEE</span>出かける・眺める</p>
+<a class="bp-item" href="events.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#d4af37"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#d4af37"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>イベント</span></a>
+<a class="bp-item" href="gallery.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#00c2a8"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#00c2a8"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>ギャラリー</span></a>
+<a class="bp-item" href="contact.html"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M12 14h76l-2 30c-.4 6-7 9-11.5 5C66 41 59 36 50 36s-16 5-24.5 13c-4.5 4-11.1 1-11.5-5L12 14z" fill="#4361ee"/><rect x="12" y="14" width="76" height="11" fill="#0a0a0a"/><rect x="12" y="14" width="76" height="3.5" fill="#4361ee"/><path d="M38 30c2.5 7 6.5 10.5 12 10.5S59.5 37 62 30" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/></svg><span>コンタクト</span></a>
+</div></div>
 <style>
-.brief-picker{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#0a0a0a;border-bottom:3px solid #ff2b2b;padding:14px 16px}
-.brief-picker label{color:#fff;font-weight:900;font-size:1.15rem;letter-spacing:.02em}
-.brief-picker select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23ff2b2b' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 16px center;color:#0a0a0a;font-weight:900;font-size:1.05rem;padding:14px 48px 14px 18px;border:3px solid #ff2b2b;border-radius:999px;cursor:pointer;min-height:56px;max-width:100%}
-.brief-picker select:focus{outline:3px solid #ffd400;outline-offset:2px}
-@media(max-width:560px){.brief-picker{gap:8px;padding:12px}.brief-picker label{font-size:1rem}.brief-picker select{width:100%;font-size:1rem}}
+.brief-picker{position:relative;display:flex;justify-content:center;background:#0a0a0a;border-bottom:3px solid #ff2b2b;padding:14px 16px;z-index:60}
+.bp-toggle{display:flex;align-items:center;gap:12px;background:#fff;color:#0a0a0a;font-weight:900;font-size:1.1rem;padding:10px 22px;border:3px solid #ff2b2b;border-radius:999px;cursor:pointer;min-height:60px;max-width:100%}
+.bp-toggle svg{width:44px;height:36px;flex:none}
+.bp-toggle:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.bp-arrow{color:#ff2b2b;transition:transform .25s}
+.brief-picker.open .bp-arrow{transform:rotate(180deg)}
+.bp-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-8px);width:min(680px,94vw);max-height:72vh;overflow:auto;background:#111;border:3px solid #ff2b2b;border-radius:18px;padding:14px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.brief-picker.open .bp-menu{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.bp-group{color:#fff;font-weight:900;margin:12px 4px 8px;font-size:.95rem}
+.bp-group span{color:#ff2b2b;letter-spacing:.12em;margin-right:10px}
+.bp-item{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:900;font-size:1.02rem;padding:10px 12px;border-radius:12px;min-height:58px}
+.bp-item svg{width:52px;height:43px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.bp-item:hover,.bp-item:focus-visible{background:#262626;outline:none}
+.bp-item:active{background:#333}
+@media(max-width:560px){.brief-picker{padding:12px}.bp-toggle{width:100%;justify-content:center;font-size:1rem}.bp-menu{width:94vw}.bp-item{font-size:1rem;padding:12px}}
 </style>
-<script>document.getElementById('briefSelect').addEventListener('change',function(){if(this.value)location.href=this.value;});</script>
+<script>
+(function(){var p=document.getElementById('briefPicker'),t=document.getElementById('bpToggle');
+t.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+document.addEventListener('click',function(e){if(!p.contains(e.target)){p.classList.remove('open');t.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){p.classList.remove('open');t.setAttribute('aria-expanded','false');}});
+p.querySelectorAll('.bp-item').forEach(function(a){a.addEventListener('click',function(){p.classList.remove('open');});});
+})();
+</script>
 <section class="hero"><img src="img/hero.webp?v=20270101b" alt="men's brief factory">
 <div class="hero-copy"><p class="kicker">PANTS IS FREEDOM</p>
 <h1>men's brief factory</h1>
